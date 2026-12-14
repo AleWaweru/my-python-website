@@ -1,0 +1,48 @@
+<main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-copy">
+                <span class="pill">{{ clinic.tagline }}</span>
+                <h1>{{ clinic.headline }}</h1>
+                <p>{{ clinic.summary }}</p>
+                <div class="hero-buttons">
+                    <a href="#footer" class="btn btn-primary">Clinic Hours &amp; Location</a>
+                    <a href="#services" class="btn btn-ghost">Explore Services</a>
+                </div>
+            </div>
+
+            <aside class="hero-panel" aria-label="Walk-in summary">
+                <h2>Why Patients Choose Us</h2>
+                <ul class="feature-list">
+                    <li>Walk-in general visits without long queues</li>
+                    <li>Clear, upfront consultation and lab fees</li>
+                    <li>Friendly nursing and medical team</li>
+                </ul>
+                <p class="panel-contact">
+                    Front desk: <strong>{{ clinic.phone }}</strong>
+                </p>
+            </aside>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Clinic Services</h2>
+                <p>Everyday healthcare for individuals and families in {{ clinic.location }}.</p>
+            </div>
+
+            <div class="cards-grid">
+                {% for item in services %}
+                <article class="card">
+                    <span class="card-tag">{{ item.category }}</span>
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.description }}</p>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+</main>

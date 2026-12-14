@@ -1,0 +1,35 @@
+<footer id="footer" class="site-footer">
+    <div class="container footer-grid">
+        <div>
+            <a href="{{ url_for('home') }}" class="brand footer-brand">
+                <span class="brand-mark">+</span>
+                <span>{{ clinic.name }}</span>
+            </a>
+            <p class="footer-note">{{ clinic.summary }}</p>
+        </div>
+
+        <div>
+            <h3>Opening Hours</h3>
+            <ul class="footer-items">
+                {% for line in clinic.hours %}
+                <li>{{ line }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div>
+            <h3>Contact &amp; Location</h3>
+            <ul class="footer-items">
+                <li>{{ clinic.location }}</li>
+                <li>Phone: {{ clinic.phone }}</li>
+                <li>Email: {{ clinic.email }}</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-base">
+        <div class="container">
+            <p>&copy; {{ year }} {{ clinic.name }}. Built with Python &amp; Flask.</p>
+        </div>
+    </div>
+</footer>
